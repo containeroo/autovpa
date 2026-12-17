@@ -32,7 +32,6 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/tools/events"
-	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -139,7 +138,7 @@ func TestVPAReconciler_Reconcile(t *testing.T) {
 				APIVersion: "batch/v1",
 				Kind:       "Job",
 				Name:       "job-owner",
-				Controller: ptr.To(true),
+				Controller: new(true),
 			},
 		})
 
@@ -260,7 +259,7 @@ func TestVPAReconciler_resolveOwnerGVK(t *testing.T) {
 				APIVersion: DeploymentGVK.GroupVersion().String(),
 				Kind:       DeploymentGVK.Kind,
 				Name:       "demo",
-				Controller: ptr.To(false),
+				Controller: new(false),
 			},
 		})
 
@@ -282,7 +281,7 @@ func TestVPAReconciler_resolveOwnerGVK(t *testing.T) {
 				APIVersion: "batch/v1",
 				Kind:       "Job",
 				Name:       "job",
-				Controller: ptr.To(true),
+				Controller: new(true),
 			},
 		})
 
@@ -416,7 +415,7 @@ func deploymentOwnerRef(name string) metav1.OwnerReference {
 		APIVersion: DeploymentGVK.GroupVersion().String(),
 		Kind:       DeploymentGVK.Kind,
 		Name:       name,
-		Controller: ptr.To(true),
+		Controller: new(true),
 	}
 }
 

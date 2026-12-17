@@ -32,7 +32,6 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/tools/events"
-	"k8s.io/utils/ptr"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
@@ -478,7 +477,7 @@ func (b *BaseReconciler) applyVPA(
 
 	return b.KubeClient.Patch(ctx, vpa, client.Apply, &client.PatchOptions{
 		FieldManager: fieldManager,
-		Force:        ptr.To(true),
+		Force:        new(true),
 	})
 }
 

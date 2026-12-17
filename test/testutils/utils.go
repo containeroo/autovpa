@@ -56,11 +56,6 @@ func (m *MockClientWithError) Get(ctx context.Context, key client.ObjectKey, obj
 	return m.Client.Get(ctx, key, obj, opts...)
 }
 
-// Int32Ptr returns a pointer to the given int32 value.
-func Int32Ptr(i int32) *int32 {
-	return &i
-}
-
 // WriteProfiles writes a config file to the temp directory.
 func WriteProfiles(name string) string {
 	path := filepath.Join(os.TempDir(), name)
